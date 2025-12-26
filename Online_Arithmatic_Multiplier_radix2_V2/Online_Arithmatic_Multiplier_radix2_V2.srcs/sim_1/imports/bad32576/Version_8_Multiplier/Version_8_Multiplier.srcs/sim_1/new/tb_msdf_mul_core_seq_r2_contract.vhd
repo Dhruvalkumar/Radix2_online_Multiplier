@@ -7,6 +7,10 @@ use work.msdf_mul_pkg_r2_core.all;
 entity tb_msdf_mul_core_seq_r2_contract is
 end entity;
 
+
+---- test bench 1 for the core logic 
+
+
 architecture tb of tb_msdf_mul_core_seq_r2_contract is
 
   constant CLK_PERIOD : time := 10 ns;
