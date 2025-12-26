@@ -7,6 +7,9 @@ use work.msdf_mul_pkg_r2_core.all;
 entity tb_core_value_frac_digits_rand_prefix is
 end entity;
 
+
+------test bench number 4
+
 architecture tb of tb_core_value_frac_digits_rand_prefix is
 
   constant CLK_PERIOD : time := 10 ns;
