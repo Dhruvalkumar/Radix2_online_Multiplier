@@ -1,7 +1,0 @@
-Running: xsim.dir/tb_core_value_frac_digits_behav/xsimk -simmode gui -wdb tb_core_value_frac_digits_behav.wdb -simrunnum 0 -socket 53529
-Design successfully loaded
-Design Loading Memory Usage: 32932 KB (Peak: 33052 KB)
-Design Loading CPU Usage: 40 ms
-Simulation completed
-Simulation Memory Usage: 122868 KB (Peak: 172200 KB)
-Simulation CPU Usage: 7660 ms

@@ -1,2 +1,0 @@
-INFO: [VRFC 10-163] Analyzing VHDL file "/home/bad32576/Radix2_Multiplier_Version9/Online_Arithmatic_Multiplier_radix2_V2/Online_Arithmatic_Multiplier_radix2_V2.srcs/sim_1/imports/bad32576/Version_8_Multiplier/Version_8_Multiplier.srcs/sim_1/new/tb_core_value_frac_digits_rand.vhd" into library xil_defaultlib
-INFO: [VRFC 10-3107] analyzing entity 'tb_core_value_frac_digits_rand'
