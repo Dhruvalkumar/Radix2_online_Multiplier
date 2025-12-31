@@ -1,3 +1,42 @@
+
+-- ============================================================================
+-- Testbench 4: Prefix Correctness (Per-Digit) + Final Value Check
+--
+-- Purpose
+--   Go beyond “final product is correct” and verify an *online* property:
+--   after every produced product digit, the reconstructed prefix stays within
+--   the expected truncation/tail bound relative to the true product.
+--
+-- What’s new vs TB3
+--   TB3 only checks the final reconstructed value after N_OUT digits.
+--   TB4 checks the reconstruction after *each accepted output digit* k=1..N_OUT:
+--       |recon_prefix(k) - ref_product| <= tail_bound_lsb(k)
+--   This is a much stronger statement for MSDF online multiplication because it
+--   validates progressive convergence of the output stream.
+--
+-- How it works
+--   - Drives N_IN fractional MSDF digits ([-1,1)) then applies δ flush steps.
+--   - Uses a 1-entry FIFO between core and OTFC recon (POP then PUSH; push wins).
+--   - “pre_fire” sampling captures exactly when recon will accept a digit
+--     (p_buf_vld high before the rising edge), so k_out counts accepted digits.
+--   - After every accepted digit, checks recon_w against ref_mul_fixed(x,y)
+--     with bound_k = tail_bound_lsb(k_out).
+--   - Also checks final value (k=N_OUT), out_pulses=N_OUT, and acc_steps=N_IN+δ.
+--
+-- Pass criteria
+--   For every k=1..N_OUT:
+--     |to_integer(recon_w) - ref_i| <= tail_bound_lsb(k)
+--   And at the end:
+--     out_pulses = N_OUT_DIGITS, acc_steps = N_IN_DIGITS + δ.
+--
+-- Notes
+--   A time-0 v_hat U/X warning may appear before reset; post-reset behavior is
+--   what is validated here.
+-- ============================================================================
+
+
+
+
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;

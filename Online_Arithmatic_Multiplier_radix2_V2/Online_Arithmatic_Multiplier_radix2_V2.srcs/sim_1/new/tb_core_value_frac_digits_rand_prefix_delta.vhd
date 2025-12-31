@@ -1,11 +1,34 @@
--- tb_core_value_frac_digits_rand_prefix_delta.vhd
+-- ============================================================================
+-- Testbench 5: Prefix + Final Value + ONLINE DELAY (δ) Timing Law
 --
--- Adds ONLINE DELAY (delta) timing law assertions to the
--- CE-stall-safe + prefix-checking TB.
+-- Goal
+--   Combine three things in one TB:
+--   (1) numeric correctness (final reconstructed value vs fixed-point reference),
+--   (2) “prefix behaves like a stream” sanity (recon prefix evolves consistently),
+--   (3) strict δ timing law for the core under CE stalls:
+--         - no out_valid before δ accepted steps
+--         - after that, out_pulses = acc_steps - δ
 --
--- Vivado rule fix:
---   Do NOT update outer variables (seed_sv) inside a function.
---   Use a procedure with an inout seed instead.
+-- What it checks
+--   A) Final value:
+--      |recon_w - ref_mul_fixed(x,y)| <= tail_bound_lsb(N_OUT)
+--
+--   B) δ timing law (core-level):
+--      When out_valid='1':
+--        acc_steps > δ
+--        out_pulses = acc_steps - δ
+--      This is the key “online delay” contract, validated even with random CE stalls.
+--
+--   C) Prefix sanity (TB-side reconstruction vs recon_w):
+--      Maintain a TB-side prefix accumulator from the digits that recon consumes,
+--      then require recon_w to track it within a loose safe bound.
+--
+-- Notes
+--   - PRNG is Vivado-safe: seed is updated only via procedures (inout seed).
+--   - A time-0 v_hat U/X warning may appear before reset; post-reset behavior is
+--     what this TB validates.
+-- ============================================================================
+
 
 library ieee;
 use ieee.std_logic_1164.all;

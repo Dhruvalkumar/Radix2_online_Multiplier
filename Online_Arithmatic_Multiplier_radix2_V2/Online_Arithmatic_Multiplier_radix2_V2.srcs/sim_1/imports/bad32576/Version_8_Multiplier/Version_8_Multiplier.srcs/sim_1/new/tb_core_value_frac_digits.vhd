@@ -1,3 +1,30 @@
+-- ============================================================================
+-- Testbench 2: Core Numeric Value Check (Fractional MSDF Digit Streams)
+--
+-- Purpose
+--   Validate end-to-end numeric correctness for simple fractional operands by:
+--     - Driving MSDF fractional digits into the core (x_{j+4}, y_{j+4})
+--     - Collecting the core’s output digit stream (p_digit_out, out_valid)
+--     - Reconstructing the fixed-point product using msdf_mul_otfc_recon_r2
+--     - Comparing against a fixed-point reference multiply (within tail bound)
+--
+-- What this specifically checks
+--   - Correct multiplication for known fractional patterns (0.5, 0.75, 0.25, sign)
+--   - Correct δ flush behavior: feed N_IN digits then δ zero digits
+--   - Correct behavior under core CE stalls, while recon free-runs
+--   - Robust digit transfer using a 1-entry buffer (prevents loss when stalls occur)
+--
+-- Pass criteria
+--   Reconstructed output matches reference product within tail_bound_lsb(L),
+--   and recon consumes exactly N_OUT digits (recon_cnt = N_OUT_DIGITS).
+--
+-- Notes
+--   A time-0 warning about v_hat U/X may appear before reset. This TB validates
+--   post-reset end-to-end correctness, which is the relevant condition.
+-- ============================================================================
+
+
+
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;

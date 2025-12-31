@@ -1,3 +1,33 @@
+
+---This is the first test bench for the core version msdf ----
+
+-- ============================================================================
+-- Testbench 1: Core Contract / Handshake Discipline (MSDF radix-2 serial-serial)
+--
+-- Purpose
+--   Verify the core’s timing contract independent of numeric correctness:
+--     - A step is accepted only when (ce=1 and in_valid=1)
+--     - During the first δ accepted steps (ONLINE_DELAY_MUL), out_valid must be 0
+--     - After init, each accepted step must produce exactly one out_valid pulse
+--     - When out_valid=0, p_digit_out must hold its previous value (no glitches)
+--     - When out_valid=1, p_digit_out must be a legal signed digit {-1,0,+1}
+--
+-- Method
+--   Drive pseudo-random signed-digit inputs and run three stall scenarios:
+--     (1) NO_STALL, (2) RAND_CE_STALL, (3) RAND_CE_AND_IV_STALL.
+--   Count accepted steps and out_valid pulses and assert the δ+N relationship.
+--
+-- Pass criteria
+--   For N_OUT_DIGITS=16 and δ=ONLINE_DELAY_MUL=3:
+--     accepted steps = 19 and out_valid pulses = 16, in all stall modes.
+--
+-- Notes
+--   A time-0 warning about v_hat U/X can appear before reset activity.
+--   This TB proves post-reset contract correctness, which is what matters.
+-- ============================================================================
+
+
+
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;

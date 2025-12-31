@@ -1,3 +1,39 @@
+
+-- ============================================================================
+-- Testbench 3: Core Numeric Value Check (Fractional Digits, Directed + Random)
+--
+-- Purpose
+--   Stress the end-to-end numeric correctness of the radix-2 MSDF online
+--   multiplier core using fractional-only digit streams in [-1, 1), including
+--   many random operand pairs and CE-stall conditions.
+--
+-- How it works
+--   - Drives N_IN fractional MSDF digits into the core, then applies δ flush
+--     accepted steps with zero digits (TOTAL_ACCEPT_STEPS = N_IN + δ).
+--   - Buffers core output digits with a 1-entry FIFO (POP then PUSH; push wins)
+--     so recon never misses a digit even when the core is stalled.
+--   - Reconstructs the product using msdf_mul_otfc_recon_r2 (free-running CE).
+--   - Compares reconstructed fixed-point result against a fixed-point reference
+--     multiply within the expected truncation/tail bound (tail_bound_lsb).
+--
+-- What this specifically checks
+--   - Correct numeric results for directed cases (incl. sign mix like 0.9 x -0.9)
+--   - Random coverage: N_RAND_TESTS operand pairs per mode
+--   - Correct behavior with NO_STALL and with randomized core CE stalls
+--   - Output stream integrity: exactly N_OUT output digits (out_pulses=N_OUT)
+--
+-- Pass criteria
+--   |recon_w - ref_mul_fixed(x,y)| <= tail_bound_lsb(N_OUT),
+--   and out_pulses/recon_cnt both equal N_OUT_DIGITS.
+--
+-- Notes
+--   A time-0 v_hat U/X warning may appear before reset; this TB validates the
+--   post-reset functional behavior which is what matters.
+-- ============================================================================
+
+
+
+
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
