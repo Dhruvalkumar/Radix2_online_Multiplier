@@ -86,7 +86,7 @@ begin
   ---------------------------------------------------------------------------
   -- DUT
   ---------------------------------------------------------------------------
-  dut : entity work.new_msdf_core_seq_r2
+  dut : entity work.new_msdf_core_seq_r2_dbg_clean
     port map (
       clk         => clk,
       rst_n       => rst_n,
